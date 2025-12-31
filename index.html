@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Milk - Fresh Dairy Delivered Daily</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #2d3748;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #ebf4ff 0%, #f0fff4 100%);
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(66, 153, 225, 0.1);
+        }
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: scale(1.05);
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #4299e1, #48bb78);
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(66, 153, 225, 0.2);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #4299e1, #48bb78);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .section-divider {
+            height: 4px;
+            width: 80px;
+            background: linear-gradient(to right, #4299e1, #48bb78);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+        .subscription-card {
+            background: linear-gradient(135deg, #e6fffa 0%, #ebf4ff 100%);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .fresh-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #48bb78;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        .dairy-badge {
+            background: linear-gradient(to right, #4299e1, #48bb78);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-green-400 rounded-full flex items-center justify-center">
+                        <i class="fas fa-glass-whiskey text-white text-lg"></i>
+                    </div>
+                    <a href="#" class="text-2xl font-bold text-gray-800">
+                        <span class="dairy-badge">Daily Milk</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 font-medium">Home</a>
+                    <a href="#products" class="nav-link text-gray-700 font-medium">Products</a>
+                    <a href="#about" class="nav-link text-gray-700 font-medium">About</a>
+                    <a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a>
+                    <a href="#order" class="btn-primary px-6 py-2 rounded-full">Order Fresh Milk</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-gray-700 font-medium py-2 border-b border-gray-100">Home</a>
+                    <a href="#products" class="text-gray-700 font-medium py-2 border-b border-gray-100">Products</a>
+                    <a href="#about" class="text-gray-700 font-medium py-2 border-b border-gray-100">About</a>
+                    <a href="#contact" class="text-gray-700 font-medium py-2 border-b border-gray-100">Contact</a>
+                    <a href="#order" class="btn-primary px-6 py-3 rounded-full text-center mt-2">Order Fresh Milk</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-24 pb-16 md:pt-32 md:pb-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-800">
+                        Fresh Dairy, <span class="text-blue-600">Daily</span> Delivered
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-2xl">
+                        Experience the pure taste of farm-fresh milk and dairy products delivered right to your doorstep. Our commitment to quality ensures you get the nutritional benefits of fresh dairy every single day.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#products" class="btn-primary px-8 py-3 rounded-full text-lg font-medium text-center">
+                            <i class="fas fa-shopping-cart mr-2"></i> Shop Now
+                        </a>
+                        <a href="#subscription" class="bg-white border-2 border-blue-500 text-blue-600 px-8 py-3 rounded-full text-lg font-medium text-center hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-calendar-alt mr-2"></i> Subscribe
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">100%</div>
+                            <div class="text-gray-600">Natural</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">24h</div>
+                            <div class="text-gray-600">Freshness</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">0</div>
+                            <div class="text-gray-600">Preservatives</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">500+</div>
+                            <div class="text-gray-600">Happy Families</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" 
+                             alt="Fresh milk being poured into glass" 
+                             class="rounded-2xl shadow-2xl w-full h-auto">
+                        <div class="absolute -bottom-4 -left-4 bg-white p-4 rounded-xl shadow-lg hidden md:block">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-truck text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-gray-800">Daily Delivery</div>
+                                    <div class="text-gray-600 text-sm">Fresh to your home</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Our Fresh Dairy Products</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">From creamy milk to artisanal cheese, discover our range of pure dairy products made with care and quality.</p>
+                <div class="section-divider mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Fresh Milk Card -->
+                <div class="product-card bg-white shadow-lg border border-gray-100">
+                    <div class="relative">
+                        <div class="fresh-tag">FRESH TODAY</div>
+                        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+                             alt="Fresh Milk" 
+                             class="w-full h-56 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Fresh Whole Milk</h3>
+                        <p class="text-gray-600 mb-4">Pure, unprocessed milk from grass-fed cows, delivered within 24 hours of milking for maximum freshness.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$4.99/L</span>
+                            <a href="#order" class="text-blue-600 font-medium hover:text-blue-800 flex items-center">
+                                Order Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Yogurt Card -->
+                <div class="product-card bg-white shadow-lg border border-gray-100">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+                             alt="Yogurt" 
+                             class="w-full h-56 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Creamy Yogurt</h3>
+                        <p class="text-gray-600 mb-4">Thick, probiotic-rich yogurt made from our fresh milk, available in natural, vanilla, and fruit flavors.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$3.49</span>
+                            <a href="#order" class="text-blue-600 font-medium hover:text-blue-800 flex items-center">
+                                Order Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cheese Card -->
+                <div class="product-card bg-white shadow-lg border border-gray-100">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1566305977571-5666677c6e98?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+                             alt="Cheese" 
+                             class="w-full h-56 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Artisan Cheese</h3>
+                        <p class="text-gray-600 mb-4">Handcrafted cheese varieties including cheddar, mozzarella, and gouda, aged to perfection.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">From $6.99</span>
+                            <a href="#order" class="text-blue-600 font-medium hover:text-blue-800 flex items-center">
+                                Order Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Butter Card -->
+                <div class="product-card bg-white shadow-lg border border-gray-100">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+                             alt="Butter" 
+                             class="w-full h-56 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Farmhouse Butter</h3>
+                        <p class="text-gray-600 mb-4">Rich, creamy butter churned from fresh cream, perfect for baking, cooking, or spreading.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">$5.99</span>
+                            <a href="#order" class="text-blue-600 font-medium hover:text-blue-800 flex items-center">
+                                Order Now <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-16 bg-gradient-to-b from-blue-50 to-green-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Why Choose Daily Milk</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We're committed to delivering the highest quality dairy products with values that matter.</p>
+                <div class="section-divider mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="feature-card p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tractor text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Farm-Fresh Quality</h3>
+                    <p class="text-gray-600">Sourced directly from local farms with ethical practices and the highest animal welfare standards.</p>
+                </div>
+                
+                <div class="feature-card p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-ban text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">No Preservatives</h3>
+                    <p class="text-gray-600">100% natural with no artificial additives, colors, or preservatives. Pure dairy as nature intended.</p>
+                </div>
+                
+                <div class="feature-card p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hand-sparkles text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Hygienic Processing</h3>
+                    <p class="text-gray-600">State-of-the-art processing facilities with rigorous quality checks at every stage of production.</p>
+                </div>
+                
+                <div class="feature-card p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-truck text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Daily Delivery</h3>
+                    <p class="text-gray-600">Fresh products delivered to your doorstep every morning, ensuring peak freshness and convenience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1682017787383-df9abb3be0ef?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y293cyUyMGluJTIwcGFzdHVyZXxlbnwwfHwwfHx8MA%3D%3D" 
+                         alt="Dairy farm with cows" 
+                         class="rounded-2xl shadow-xl w-full h-auto">
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800">Our Dairy Story</h2>
+                    <div class="section-divider mb-8" style="margin: 0 0 2rem 0;"></div>
+                    <p class="text-gray-600 mb-6">
+                        Founded in 2010, Daily Milk began as a small family dairy farm with a simple mission: to provide our community with the freshest, most nutritious dairy products possible. What started with just 20 cows has grown into a trusted local dairy serving hundreds of families daily.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        We believe that dairy should be simple, pure, and straight from the farm. That's why we maintain complete control over our supply chain—from the care of our grass-fed cows to the gentle processing that preserves all the natural goodness of milk.
+                    </p>
+                    <p class="text-gray-600 mb-8">
+                        Today, we're proud to continue our tradition of excellence while embracing sustainable farming practices that respect both animals and the environment. Our commitment to quality has never wavered, and every product that bears the Daily Milk name represents our dedication to purity and freshness.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600">13+</div>
+                            <div class="text-gray-700">Years of Excellence</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600">200+</div>
+                            <div class="text-gray-700">Happy Cows</div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600">50+</div>
+                            <div class="text-gray-700">Local Employees</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600">100%</div>
+                            <div class="text-gray-700">Natural Products</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Section -->
+    <section id="subscription" class="py-16 bg-gradient-to-r from-blue-50 to-green-50">
+        <div class="container mx-auto px-4">
+            <div class="subscription-card p-8 md:p-12">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 mb-10 lg:mb-0">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800">Daily Milk Subscription</h2>
+                        <p class="text-gray-600 mb-8">
+                            Never run out of fresh dairy again! Our subscription service ensures you receive your favorite products regularly, with the flexibility to pause or modify your order anytime.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-check text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Flexible Delivery Schedule</h4>
+                                    <p class="text-gray-600">Choose daily, every other day, or weekly delivery that fits your family's needs.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Easy Order Management</h4>
+                                    <p class="text-gray-600">Adjust products, quantities, or skip deliveries through our customer portal.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-check text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">15% Subscription Discount</h4>
+                                    <p class="text-gray-600">Save on every order when you subscribe to regular delivery.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 lg:pl-12">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <h3 class="text-2xl font-bold mb-6 text-gray-800 text-center">Start Your Subscription</h3>
+                            <form id="subscription-form" class="space-y-6">
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Select Product</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                        <option value="">Choose a product</option>
+                                        <option value="milk">Fresh Whole Milk</option>
+                                        <option value="yogurt">Creamy Yogurt</option>
+                                        <option value="cheese">Artisan Cheese</option>
+                                        <option value="butter">Farmhouse Butter</option>
+                                        <option value="mixed">Mixed Dairy Box</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Delivery Frequency</label>
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <button type="button" class="frequency-btn border border-gray-300 py-3 rounded-lg text-center" data-frequency="daily">Daily</button>
+                                        <button type="button" class="frequency-btn border border-gray-300 py-3 rounded-lg text-center" data-frequency="alternate">Every Other Day</button>
+                                        <button type="button" class="frequency-btn border border-gray-300 py-3 rounded-lg text-center active" data-frequency="weekly">Weekly</button>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Quantity</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                        <option value="1">1 item per delivery</option>
+                                        <option value="2">2 items per delivery</option>
+                                        <option value="3">3 items per delivery</option>
+                                        <option value="4">4+ items per delivery</option>
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary w-full py-3 rounded-lg font-medium text-lg">
+                                    <i class="fas fa-calendar-check mr-2"></i> Start Subscription
+                                </button>
+                                
+                                <p class="text-center text-gray-600 text-sm">
+                                    You can cancel or modify your subscription anytime
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Contact Daily Milk</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Have questions or need assistance? We're here to help with your dairy needs.</p>
+                <div class="section-divider mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-lg h-full">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-800">Get In Touch</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Your Name</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="John Smith" required>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">Email Address</label>
+                                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="(555) 123-4567">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">Message</label>
+                                <textarea class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="5" placeholder="How can we help you today?" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary px-8 py-3 rounded-lg font-medium">
+                                <i class="fas fa-paper-plane mr-2"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-gradient-to-br from-blue-50 to-green-50 p-8 rounded-2xl shadow-lg h-full">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-800">Contact Information</h3>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Our Dairy Farm</h4>
+                                    <p class="text-gray-600">123 Green Pastures Road<br>Freshville, DA 12345</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone-alt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Call Us Today</h4>
+                                    <p class="text-gray-600">
+                                        <a href="tel:5551234567" class="hover:text-blue-600">(555) 123-4567</a><br>
+                                        Mon-Fri: 8am-6pm, Sat: 9am-4pm
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Email Us</h4>
+                                    <p class="text-gray-600">
+                                        <a href="mailto:info@dailymilk.demo" class="hover:text-blue-600">info@dailymilk.demo</a><br>
+                                        We respond within 24 hours
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="font-bold text-gray-800 mb-4">Delivery Hours</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Morning Delivery</span>
+                                    <span class="font-medium text-gray-800">6:00 AM - 10:00 AM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Evening Delivery</span>
+                                    <span class="font-medium text-gray-800">4:00 PM - 8:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-green-400 rounded-full flex items-center justify-center">
+                            <i class="fas fa-glass-whiskey text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold">Daily Milk</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">Fresh dairy delivered daily since 2010</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-xl">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white text-xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white text-xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-400 mb-4">&copy; 2023 Daily Milk. All rights reserved.</p>
+                <p class="text-gray-500 text-sm max-w-3xl mx-auto">
+                    <strong>Disclaimer:</strong> This website is a demo project. All images are sourced from Unsplash under the free-to-use license. All product names and descriptions are placeholder content created for demonstration purposes. This is not a real dairy business website.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Change icon based on menu state
+            const icon = menuToggle.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Frequency button selection
+        const frequencyButtons = document.querySelectorAll('.frequency-btn');
+        frequencyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                frequencyButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-blue-500', 'text-white', 'border-blue-500');
+                    btn.classList.add('border-gray-300');
+                });
+                
+                // Add active class to clicked button
+                this.classList.remove('border-gray-300');
+                this.classList.add('active', 'bg-blue-500', 'text-white', 'border-blue-500');
+            });
+        });
+        
+        // Form submissions
+        const subscriptionForm = document.getElementById('subscription-form');
+        subscriptionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for starting your Daily Milk subscription! We will contact you shortly to confirm your delivery schedule.');
+            subscriptionForm.reset();
+            
+            // Reset frequency buttons
+            frequencyButtons.forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-500', 'text-white', 'border-blue-500');
+                btn.classList.add('border-gray-300');
+            });
+            // Set weekly as default
+            document.querySelector('.frequency-btn[data-frequency="weekly"]').classList.add('active', 'bg-blue-500', 'text-white', 'border-blue-500');
+        });
+        
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            contactForm.reset();
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
